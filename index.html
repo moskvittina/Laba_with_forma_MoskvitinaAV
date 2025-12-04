@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Родина</title>
+    <link href="styles/style.css" rel="stylesheet">
+    <style>
+        body{
+    margin: 0;
+    font-family: Open Sans;
+    color:white;
+    background-color: black;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html"><img class="logoImg" src="images/logo.png"></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#posters">ПРЕМЬЕРЫ</a></li>
+                    <li><a href="#contacts">БРОНИРОВАНИЕ</a></li>
+                    <li><a href="#contacts">КОНТАКТЫ</a></li>
+                </ul>
+            </nav>
+        </div>         
+    </header>
+    <main>
+        <article class="articleH1">
+            <h1>Последний богатырь: Корень зла</h1>
+               <h3 style="font-size: 20px;
+               width: 20%;
+               padding-top: 0px;
+               margin: 0px;
+               margin-top: 0px;
+               margin-bottom: 0px;">
+                С 21.01.2021г.
+               </h3>
+               <input class="tickets" type="button" onclick='location.href="https://kinoteatr.ru/kinoafisha/sankt-peterburg/"' value="Забронировать">
+        </article>  
+    
+        <article class="posters" id="posters">
+            <h2>Премьеры</h2>
+            <div class="postersInner">
+                <div class="movie">
+                    <a href="boss2.html">
+                        <img class="poster" src="images/босс2.webp">
+                    </a>
+                    <p class="pMovie">с 19 авгута 2021 г.</p>
+                    <input class="tickets" type="button" onclick='location.href="https://kinoteatr.ru/kinoafisha/sankt-peterburg/"' value="Забронировать">
+                </div>
+                <div class="movie">
+                    <a href="vremya.html">
+                        <img class="poster" src="images/vremya.webp">
+                    </a>
+                    <p class="pMovie">с 22 июля 2021 г.</p>
+                    <input class="tickets" type="button" onclick='location.href="https://kinoteatr.ru/kinoafisha/sankt-peterburg/"' value="Забронировать">
+                </div>
+                <div class="movie">
+                    <a href="kruella.html">
+                        <img class="poster" src="images/kruella.webp">
+                    </a>
+                    <p class="pMovie">с 5 июня 2021 г.</p>
+                    <input class="tickets" type="button" onclick='location.href="https://kinoteatr.ru/kinoafisha/sankt-peterburg/"' value="Забронировать">
+                </div>
+            </div>
+        </article>
+        <div id="news">
+    <h2>Хочешь быть в курсе всех премьер?</h2>
+    <p>Подпишись на наши новости!</p>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Ваше имя" required style="display:block; margin-bottom:10px;">
+        <input type="email" id="email" placeholder="e-mail" required style="display:block; margin-bottom:10px;">
+        <input class="tickets" type="submit" value="Подписаться" style="display:block; margin-top:10px;">
+    </form>
+
+    <p id="status"></p>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) { //Ловит момент, когда пользователь нажимает «Подписаться»
+    e.preventDefault(); // Предотвращаем отправку формы по умолчанию 
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const status = document.getElementById("status");
+
+    if (!name || !email) {
+        status.textContent = "Пожалуйста, заполните все поля.";
+        status.style.color = "red";
+        return;
+    }
+
+    const token = "8358217637:AAFBckjl85R-vqGP0_YCknlCAzZ8i-yj18A"; //токен бота
+    const chat_id = "824804376"; //ID чата
+
+    const message = `📩 Новая подписка:\n\n👤 Имя: ${name}\n📧 Почта: ${email}`;
+
+    fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            chat_id: chat_id,
+            text: message
+        })
+    })
+    .then(() => {
+        status.textContent = `Спасибо, ${name}! Вы подписаны на новости.`;
+        status.style.color = "green";
+    })
+    .catch(() => {
+        status.textContent = "Ошибка отправки. Попробуйте позже.";
+        status.style.color = "red";
+    });
+});
+</script>
+         
+    </main>
+    <footer id="contacts">
+        <div class="footerInner">
+         <img class="miniLogo" src="images/logo.png">
+         <div class="textFooter">
+          <p class="footerP">
+           Кинотеатр “Родина”
+          </p>
+          <p class="footerP">
+           ул. Пушкина, 3
+          </p>
+          <p class="footerP1"> 2023 Родина Киноавтоответчик и бронирование билетов: <span>8 800 123 789</span></p>
+          <p>&COPY; Design by Moskvitina Nastya</p>
+         </div>
+        </div> 
+       </footer>
+</body>
+</html>
